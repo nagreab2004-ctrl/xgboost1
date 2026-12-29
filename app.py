@@ -22,6 +22,10 @@ st.set_page_config(page_title="Insurance Charges Predictor")
 st.title("Insurance Charges Predictor")
 st.write("Enter the details below to estimate medical insurance charges.")
 
+if not MODEL_PATH.exists():
+    st.error(f"Model file not found. Put {MODEL_PATH.name} in the same folder as app.py.")
+    st.stop()
+
 with st.form("inputs"):
     age = st.number_input("Age", min_value=18, max_value=64, value=30)
     gender = st.selectbox("Gender", list(GENDER))
