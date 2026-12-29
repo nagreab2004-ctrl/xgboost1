@@ -3,3 +3,4 @@ xgboost>=3.2,<3.5
 scikit-learn>=1.6
 pandas>=2.0
 numpy>=1.26
+gunicorn
